@@ -1,30 +1,42 @@
-# Commit Message Generator
+# 🎯 Commit Message Generator
 
-A CLI tool that analyzes your staged Git changes and generates conventional commit messages automatically.
+A smart CLI tool that analyzes your staged Git changes and generates conventional commit messages automatically.
 
 ## Features
 
-- 🔍 Analyzes staged changes (additions, deletions, modifications)
-- 📝 Generates conventional commit messages (feat, fix, docs, refactor, etc.)
-- 🎯 Detects commit type based on file patterns and change context
-- 🚀 Simple CLI interface
-- 💡 Suggests scope based on modified files
+- 📝 Analyzes `git diff --staged` to understand your changes
+- 🎨 Generates conventional commit messages (feat, fix, docs, style, refactor, test, chore)
+- 🔍 Detects change patterns: new files, deletions, modifications, renames
+- 💡 Suggests scope based on file paths
+- ⚡ Fast and lightweight - pure Python with no external dependencies
+- 🎭 Interactive mode to review and edit suggestions
 
 ## Installation
 
 ```bash
-pip install -r requirements.txt
+# Clone the repository
+git clone https://github.com/miasus-agentic/commit-msg-gen.git
+cd commit-msg-gen
+
+# Make it executable
+chmod +x commit-gen.py
+
+# Optional: Add to PATH
+sudo ln -s $(pwd)/commit-gen.py /usr/local/bin/commit-gen
 ```
 
 ## Usage
 
-Stage your changes and run:
-
 ```bash
-python commit_gen.py
-```
+# Stage your changes
+git add .
 
-The tool will analyze your staged changes and suggest a commit message following the [Conventional Commits](https://www.conventionalcommits.org/) specification.
+# Generate commit message
+./commit-gen.py
+
+# Or if installed globally
+commit-gen
+```
 
 ### Example Output
 
@@ -32,32 +44,51 @@ The tool will analyze your staged changes and suggest a commit message following
 Analyzing staged changes...
 
 Suggested commit message:
-feat(auth): add user authentication middleware
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+feat(api): add user authentication endpoints
 
-Changes detected:
-- Added: src/middleware/auth.py
-- Modified: src/app.py
-- Modified: requirements.txt
+- Add POST /api/auth/login endpoint
+- Add POST /api/auth/register endpoint
+- Add JWT token generation utility
+- Update API documentation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use this message? [Y/n/e(dit)]:
 ```
 
 ## Commit Types
 
-- `feat`: New feature
-- `fix`: Bug fix
+The tool automatically detects the appropriate commit type:
+
+- `feat`: New features
+- `fix`: Bug fixes
 - `docs`: Documentation changes
-- `style`: Code style changes (formatting, etc.)
+- `style`: Code style changes (formatting, semicolons, etc.)
 - `refactor`: Code refactoring
 - `test`: Adding or updating tests
-- `chore`: Maintenance tasks
+- `chore`: Maintenance tasks (dependencies, config, etc.)
 - `perf`: Performance improvements
+- `ci`: CI/CD changes
+- `build`: Build system changes
 
 ## How It Works
 
-1. Runs `git diff --cached --stat` to get staged changes
+1. Runs `git diff --staged --stat` to get file change statistics
 2. Analyzes file paths and change patterns
-3. Determines appropriate commit type and scope
-4. Generates a descriptive commit message
+3. Detects the primary type of change
+4. Extracts scope from common file path patterns
+5. Generates a descriptive commit message following conventional commits spec
+6. Presents the message for review
+
+## Requirements
+
+- Python 3.6+
+- Git
 
 ## License
 
-MIT
+MIT License - feel free to use and modify!
+
+## Contributing
+
+Contributions welcome! Feel free to open issues or submit pull requests.
